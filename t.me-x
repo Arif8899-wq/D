@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click and See New Image</title>
+    
+    <!-- Popads / Popunder Script -->
+    <script src="https://avouchlawsrethink.com/71/47/e1/7147e1de84c1058e0a63d532b144ebe7.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* হেডার ও টেলিগ্রাম বাটন স্টাইল */
+        .top-bar {
+            width: 100%;
+            background-color: #111;
+            padding: 12px 0;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+        }
+        .btn-telegram {
+            display: inline-block;
+            background-color: #0088cc;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ইমেজ কন্টেইনার - ছবিতে ক্লিক করার জন্য কার্সার পয়েন্টার দেওয়া হয়েছে */
+        .image-container {
+            margin-top: 70px; /* হেডার এর নিচে জায়গা রাখার জন্য */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer; /* মাউস নিলে হাতের চিহ্ন দেখাবে */
+            padding: 10px;
+        }
+        img {
+            max-width: 100%;
+            max-height: calc(100vh - 100px); /* স্ক্রিনের সাথে ছবি অ্যাডজাস্ট করা */
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        img:active {
+            transform: scale(0.98); /* ক্লিক করার সময় একটু ছোট হবে */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- উপরে টেলিগ্রাম বাটন -->
+    <div class="top-bar">
+        <a href="https://t.me/your_group_link" id="tgBtn" class="btn-telegram" target="_blank">
+            👉 Join Telegram Group 👈
+        </a>
+    </div>
+
+    <!-- ছবিতে ক্লিক করলে 'changeImageAndRedirect()' ফাংশন কল হবে -->
+    <div class="image-container" onclick="changeImageAndRedirect()">
+        <!-- প্রথম ছবিটি এখানে লোড হবে -->
+        <img id="myImage" src="pic1.jpg" alt="Click for New Image">
+    </div>
+
+    <script>
+        // ১. আপনার টেলিগ্রাম গ্রুপের লিংক (এখানে পরিবর্তন করুন)
+        const groupLink = "https://t.me/your_group_link"; 
+
+        // ২. আপনার দেওয়া Direct Ad Links (র্যান্ডমাইজ করার জন্য)
+        const adDirectLinks = [
+            "https://omg10.com/4/9966772",
+            "https://avouchlawsrethink.com/kpegruier5?key=111362537b82ead3099fa565b7f95e37",
+            "https://avouchlawsrethink.com/mvftufiw?key=8dd60d6bf8107ac4618cea46b5c92251",
+            "https://www.effectivecpmnetwork.com/tf1pkutm?key=c9f4359f0ce4810d69a37b3f71b70087"
+        ];
+
+        // ৩. ছবির তালিকা (আপনার আপলোড করা ছবিগুলোর নাম এখানে দিন)
+        // আপনি চাইলে ১০০টি বা তার বেশি ছবির নামও এখানে দিতে পারেন।
+        const images = [
+            "pic1.jpg",
+            "pic2.jpg",
+            "pic3.jpg",
+            "pic4.jpg",
+            "pic5.jpg"
+            // আর ছবি থাকলে নিচে এভাবে নাম যোগ করুন:
+            // "pic6.jpg",
+            // "pic7.jpg"
+        ];
+
+        let currentImageIndex = 0; // বর্তমানে কোন ছবি দেখা যাচ্ছে তার ইনডেক্স
+
+        // টেলিগ্রাম বাটনে লিংক সেট করা
+        document.getElementById("tgBtn").href = groupLink;
+
+        // ফাংশন: ছবিতে ক্লিক করলে ছবি পরিবর্তন হবে এবং অ্যাড ওপেন হবে
+        function changeImageAndRedirect() {
+            // (ক) ছবি পরিবর্তন করা (পরের ছবি)
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            document.getElementById("myImage").src = images[currentImageIndex];
+
+            // (খ) নতুন ট্যাবে র্যান্ডম অ্যাড লিংক ওপেন করা
+            const randomAdLink = adDirectLinks[Math.floor(Math.random() * adDirectLinks.length)];
+            window.open(randomAdLink, '_blank');
+        }
+
+        // --- আগের মতোই ব্যাক বাটন লক ও সতর্কবার্তা ---
+        
+        // হিস্ট্রি লক (ইউজার ব্যাক বাটন চাপলে)
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            alert("গ্রুপে জয়েন না হয়ে বের হবেন না!");
+            const randomAdLink = adDirectLinks[Math.floor(Math.random() * adDirectLinks.length)];
+            window.location.href = randomAdLink; // ব্যাক বাটন চাপলে সরাসরি অ্যাডে যাবে
+        };
+
+        // ব্রাউজার ক্লোজ/রিফ্রেশ করার সময় সতর্কবার্তা
+        window.addEventListener("beforeunload", function (e) {
+            var message = "গ্রুপে জয়েন না হয়ে বের হবেন না!";
+            (e || window.event).returnValue = message;
+            return message;
+        });
+    </script>
+
+</body>
+</html>
